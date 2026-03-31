@@ -1,29 +1,30 @@
+import { Header } from "@/components/Library/Header/Header";
 import "./globals.scss";
 import SmoothScroll from "@/components/Utility/SmoothScroll";
 import localFont from "next/font/local";
 
-const ppNeue = localFont({
+const Bethany = localFont({
   src: [
-    {
-      path: "../assets/fonts/PPNeueMontreal-Book.woff",
+    { 
+      path: "../assets/fonts/BethanyElingston-Regular.woff2",
       weight: "400",
       style: "normal",
     },
   ],
-  variable: "--font-neue",
+  variable: "--font-bethany",
   weight: "400",
 });
 
-const ppHatton = localFont({
+const Aeonik = localFont({
   src: [
-    {
-      path: "../assets/fonts/PPHatton-Ultralight.woff",
-      weight: "300",
+    { 
+      path: "../assets/fonts/AeonikTRIAL-Regular.woff2",
+      weight: "400",
       style: "normal",
     },
   ],
-  variable: "--font-hatton",
-  weight: "300",
+  variable: "--font-aeonik",
+  weight: "400",
 });
 
 export const metadata = {
@@ -35,7 +36,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="it-IT">
-      <body className={`${ppNeue.variable} ${ppHatton.variable} antialiased`}>
+      <body className={`${Aeonik.variable} ${Bethany.variable} antialiased`}>
+        <Header />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

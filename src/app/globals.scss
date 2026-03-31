@@ -10,8 +10,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-neue: var(--font-neue);
-  --font-hatton: var(--font-hatton);
+  --font-aeonik: var(--font-aeonik);
+  --font-bethany: var(--font-bethany);
   --font-size: var(--font-size);
   --spacing: var(--spacing);
 }
@@ -23,14 +23,11 @@
   }
 }
 
-.font-hatton {
-  font-family: var(--font-hatton);
-  font-weight: 300;
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-neue);
+  font-family: var(--font-aeonik);
   line-height: 1.2;
 }
+
+h1{font-family: var(--font-bethany); font-weight: 400;}
