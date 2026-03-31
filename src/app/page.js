@@ -25,6 +25,7 @@ export default async function Home() {
         </span>
         <span className="text-xs font-semibold tracking-widest uppercase text-lime-400 ml-auto">
           Next.js Starter Kit
+          Ciaociaociao
         </span>
       </div>
 
