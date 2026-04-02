@@ -2,6 +2,7 @@ import { Header } from "@/components/Library/Header/Header";
 import "./globals.scss";
 import SmoothScroll from "@/components/Utility/SmoothScroll";
 import localFont from "next/font/local";
+import {Footer} from "@/components/Library/Footer/Footer";
 
 const Bethany = localFont({
   src: [
@@ -22,6 +23,11 @@ const Aeonik = localFont({
       weight: "400",
       style: "normal",
     },
+    { 
+      path: "../assets/fonts/AeonikTRIAL-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
   ],
   variable: "--font-aeonik",
   weight: "400",
@@ -38,7 +44,10 @@ export default function RootLayout({ children }) {
     <html lang="it-IT">
       <body className={`${Aeonik.variable} ${Bethany.variable} antialiased`}>
         <Header />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <div id="content">{children}</div>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

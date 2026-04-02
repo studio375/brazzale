@@ -1,10 +1,10 @@
-@import "tailwindcss";
+
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --font-size: 10px;
-  --spacing: 1rem;
+  --foreground: #333333;
+  --main-color: #023B7C;
+  --font-size: 18px;
 }
 
 @theme inline {
@@ -13,14 +13,6 @@
   --font-aeonik: var(--font-aeonik);
   --font-bethany: var(--font-bethany);
   --font-size: var(--font-size);
-  --spacing: var(--spacing);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
@@ -28,6 +20,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-aeonik);
   line-height: 1.2;
+  margin: 0; padding: 0;
 }
+a{
+  color: var(--foreground);
+  text-decoration: none;  
+}
+h1, .h1{font-family: var(--font-bethany); font-weight: 400;}
 
-h1{font-family: var(--font-bethany); font-weight: 400;}
+.ff2{font-family: var(--font-bethany); font-weight: 400;}
+.strong, .bold{font-weight: 700;}
+
+#content{
+  min-height: 100vh;
+}
