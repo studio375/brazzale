@@ -1,0 +1,30 @@
+#first{
+    margin-top: 117px; position: relative;
+    .container{
+        display: flex; align-items: flex-end; justify-content: space-between; position: relative; width: 100%; padding-bottom: 26px;
+        .left{width: 50%;}
+        .right{width: 30%; text-align: right;}
+        &::before{content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background-color: #B8B5B1;}
+    }
+}
+#second{
+    margin-top: 190px; position: relative;
+    .container{
+        position: relative; padding-bottom: 150px;
+        &::before{content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background-color: #B8B5B1;}
+    }
+}
+#third{
+    margin-top: 140px; display: flex; flex-direction: column; align-items: flex-start; gap: 130px;
+    .top{width: 66%;}
+    .bottom{
+        width: 100%; display: flex; align-items: flex-start; justify-content: flex-end; gap: 100px;
+        .singlePar{
+            width: 500px;
+            &:last-child{width: 350px;}
+        }
+    }
+}
+#fourth{
+    margin-top: 110px;
+}

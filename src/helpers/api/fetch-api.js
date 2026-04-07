@@ -30,3 +30,18 @@ export async function fetchAPI(path = "", urlParamsObject = {}) {
     );
   }
 }
+
+
+export async function resolveSlug(slug){
+  try {
+    const urlString = ""+getBackendURL();
+    const endpoint = urlString.replace("/wp/v2", "/headless/v1");
+    console.log(endpoint);
+    const response = await fetch(`${endpoint}/resolve?slug=${slug}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error(`Failed to resolve slug: ${slug}`);
+  }
+}

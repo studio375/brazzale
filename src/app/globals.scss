@@ -21,16 +21,22 @@ body {
   font-family: var(--font-aeonik);
   line-height: 1.2;
   margin: 0; padding: 0;
+  overflow-x: hidden;
 }
 a{
   color: var(--foreground);
   text-decoration: none;  
 }
-h1, .h1{font-family: var(--font-bethany); font-weight: 400;}
+h1, .h1{font-family: var(--font-bethany); font-weight: 400; font-size: 64px; line-height: 70px; margin: 0;}
 
 .ff2{font-family: var(--font-bethany); font-weight: 400;}
 .strong, .bold{font-weight: 700;}
 
 #content{
   min-height: 100vh;
+}
+.boxed{padding-left: 85px; padding-right: 85px;}
+
+.big-text{
+  font-size: 54px; line-height: 60px; font-family: var(--font-bethany); color: var(--main-color);
 }
