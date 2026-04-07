@@ -7,10 +7,6 @@ import {gsap} from "@/lib/gsap";
 export default function Gallery({images}) {
 
     var gall = useRef(null);
-    var gallerySteps = {
-        left: ['-50%', '0%', '35%', '50%'],
-        scale: [0.6, 1, 0.8, 0.6],
-    }
     useEffect(() => {       
         const slides = Array.from(gall.current.children);
         
@@ -28,7 +24,7 @@ export default function Gallery({images}) {
         const tml = gsap.timeline({
             scrollTrigger: {
                 trigger: gall.current,
-                start: 'top top',
+                start: `top top`,
                 end: `+=${300 * total}`, // distanza totale dello scroll (300px per ogni slide)
                 scrub: true,
                 pin: true,
@@ -36,7 +32,7 @@ export default function Gallery({images}) {
         });
 
         tml.to(slides, {
-            left: (i) => `-=${timelineScroll}%`,
+            left: `-=${timelineScroll}%`,
             ease: 'none',
             opacity: 1,
             onUpdate: () => {
@@ -48,12 +44,11 @@ export default function Gallery({images}) {
                     const img = slide.querySelector('img');
                     gsap.set(img, { scale });
 
-                    //console.log(v);
                     if (v >= 0) {
                         gsap.set(slide, { opacity: 1 });
+                    }else{
+                        gsap.set(slide, { opacity: gsap.utils.clamp(0, 1, 1 + v / 20) });
                     }
-                    //console.log('pluto');
-                    gsap.set(slide, { opacity: gsap.utils.clamp(0, 1, 1 + v / 20) });
                 })
             },
         });

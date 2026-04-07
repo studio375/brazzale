@@ -1,7 +1,8 @@
 import { fetchAPI } from "@/helpers/api/fetch-api";
 import Link from "next/link";
 import style from "./header.module.scss";
-import Image from "next/image";
+import ClientHeader from "./ClientHeader";
+
 
 export async function Header() {
   // Example for api call to Wordpress REST API
@@ -14,10 +15,8 @@ export async function Header() {
   });
 
   return (
-    <header className={style.siteHeader}>
-      <Link href="/"><Image src="/brazzale_logo.svg" alt="Brazzale" className={style.logo} width={127} height={80}/></Link>
-      <div className={`${style.menuContainer} ${style.blurredContainer}`}>{allItems}</div>
-      <div className={`${style.langSelector} ${style.blurredContainer}`}><span>ITA</span></div>
+    <header className={style.siteHeader} id="masthead">
+      <ClientHeader allItems={allItems} style={style} />
     </header>
   );
 }

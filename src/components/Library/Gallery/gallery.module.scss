@@ -2,6 +2,6 @@
     height: 100vh; position: relative; overflow: hidden;
     .singleImage{
        width: 60vw; height: 80vh; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-       img{height: 100%; width: 100%; object-fit: cover;}
+       img{height: 100%; width: 100%; object-fit: cover; border-radius: 10px;}
     }
 }

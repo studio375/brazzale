@@ -6,10 +6,11 @@ import Gallery from "../../Gallery/gallery";
 
 export default function Category({catDetails}) {
     const catAcf = catDetails.acf;
+    console.log(catAcf);
     return (
         <>
-            <ClassicHeading media={catAcf.video_testata} title={catDetails.name} />
-            <section id={style.first} className="boxed">
+            <ClassicHeading media={catAcf.video_testata} title={catDetails.name} logo={catAcf.logo} />
+            <section id={style.first} className="boxed">    
                 <div className={style.container}>
                     <div className={style.left}><BigText text={catAcf.testo_in_risalto_testata} /></div>
                     <div className={style.right}><Paragraph text={catAcf.paragrafo_testata} /></div>
