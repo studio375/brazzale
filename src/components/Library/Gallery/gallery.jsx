@@ -2,7 +2,7 @@
 import Image from "next/image";
 import style from "./gallery.module.scss";
 import { useEffect, useRef } from "react";
-import {gsap} from "@/lib/gsap";
+import {gsap, ScrollTrigger} from "@/lib/gsap";
 
 export default function Gallery({images}) {
 
@@ -28,8 +28,10 @@ export default function Gallery({images}) {
                 end: `+=${300 * total}`, // distanza totale dello scroll (300px per ogni slide)
                 scrub: true,
                 pin: true,
+                refreshPriority: 1
             }
         });
+        ScrollTrigger.refresh();
 
         tml.to(slides, {
             left: `-=${timelineScroll}%`,

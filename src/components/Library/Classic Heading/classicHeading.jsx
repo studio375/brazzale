@@ -2,8 +2,9 @@
 import Video from "../Video/Video";
 import Image from "next/image";
 import style from "./classicHeading.module.scss";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useRef, useEffect } from "react";
+import Wave from "./wave";
 
 export default function ClassicHeading({media, title, logo = null}) {
     console.log(media);
@@ -26,18 +27,28 @@ export default function ClassicHeading({media, title, logo = null}) {
             scrollTrigger: {
                 trigger: ref.current,
                 start: "top 20px",
-                end: "+=2000px",
+                end: 'top top',
+                endTrigger: ".footerBottom",
                 pin: ref.current,
-                markers: true
+                pinType: 'transform',
+                invalidateOnRefresh: true,
+                refreshPriority: -1,
+                onLeaveBack: () => {
+                    tml.reverse();
+                }
             }
-        })
+        });
+        tml.to(ref.current.children, {scale: 0.7, duration: 0.3}); 
+        return () => {
+            if (tml) tml.kill();
+        };
     }, [ref]);
 
     return (
         <section className={style.classicHeading}>
             <div className={style.mediaContainer}>{printMedia}</div>
             <h1>{title}</h1>
-            {logo && <div className={style.logo}><Image ref={ref} src={logo.url} alt={logo.alt} width={logo.width} height={logo.height} /></div>}
+            {logo && <div className={style.logo}><div className={style.logoWrapper} ref={ref}><Wave color='#fff' /><Image src={logo.url} alt={logo.alt} width={logo.width} height={logo.height} /></div></div>}
         </section>
     );
 }   

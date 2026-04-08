@@ -14,9 +14,16 @@
     }
     .logo{
         position: absolute; bottom: 0px; left: 50%; transform: translate(-50%, 0%); z-index: 2;
-        &::before{
-            content: ''; position: relative; display: block; background-image: url(/wave.svg); background-repeat: no-repeat; background-size: contain; width: 515px; height: 90px; z-index: -1;
+        // &::before{
+        //     content: ''; position: relative; display: block; background-image: url(/wave.svg); background-repeat: no-repeat; background-size: contain; width: 515px; height: 90px; z-index: -1;
+        // }
+        .logoWrapper{
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% + 40px)); z-index: 999;
+            svg{
+                height: 190px; position: absolute; left: 50%; top: 0; transform: translate(-50%, calc(-50% + 50px));
+                path:first-of-type{display: none;}
+            }
+            img{transform-origin: top;}
         }
-        img{position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% + 40px)); z-index: 999;}
     }
 }

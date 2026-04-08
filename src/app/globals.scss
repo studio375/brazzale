@@ -14,7 +14,7 @@
   --font-bethany: var(--font-bethany);
   --font-size: var(--font-size);
 }
-
+html{overflow: hidden;}
 body {
   background: var(--background);
   color: var(--foreground);
@@ -38,5 +38,5 @@ h1, .h1{font-family: var(--font-bethany); font-weight: 400; font-size: 64px; lin
 .boxed{padding-left: 85px; padding-right: 85px;}
 
 .big-text{
-  font-size: 54px; line-height: 60px; font-family: var(--font-bethany); color: var(--main-color);
+  font-size: 54px; line-height: 70px; font-family: var(--font-bethany); color: var(--main-color);
 }

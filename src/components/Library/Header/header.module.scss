@@ -19,12 +19,12 @@
             }
         }
         &.absoluteHeader{
-            position: absolute;
+            position: absolute; z-index: 10;
             .logo{opacity: 0;}
             *{color: #fff;}
         }
         &.fixedHeader{
-            position: fixed;
+            position: fixed; z-index: 9;
             .rightElements{transform: translateX(calc(100% + 100px));}
         }
     }
