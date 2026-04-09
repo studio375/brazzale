@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import CustomEase from "gsap/CustomEase";
 import Observer from "gsap/dist/Observer";
+import MorphSVGPlugin from "gsap/MorphSVGPlugin";
 import ScrollToPlugin from "gsap/ScrollToPlugin";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import SplitText from "gsap/SplitText";
@@ -12,6 +13,7 @@ gsap.registerPlugin(
   SplitText,
   ScrollToPlugin,
   Observer,
+  MorphSVGPlugin
 );
 
 // Constants
