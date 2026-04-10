@@ -1,0 +1,12 @@
+.customCarouselSection{
+    &:global(.dicono){
+        display: flex; align-items: flex-start; justify-content: flex-start; gap: 30px; height: 100vh;
+        >*{
+            min-width: 350px; width: 350px; padding-left: 30px; position: relative; transform-origin: right;
+            &::before{
+                content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 100%; background-color: #B8B5B1;
+            }
+            &:first-child{min-width: 550px; width: 550px;}
+        }
+    }
+}

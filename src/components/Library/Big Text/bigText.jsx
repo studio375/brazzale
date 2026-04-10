@@ -1,5 +1,5 @@
-export default function BigText({text}) {   
+export default function BigText({text, Tag = 'span'}) {   
     return (    
-        <span className="big-text">{text}</span>
+        <Tag className="big-text">{text}</Tag>
     )
 }

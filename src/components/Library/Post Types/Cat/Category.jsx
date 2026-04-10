@@ -3,10 +3,23 @@ import Paragraph from "../../Paragraph/paragraph";
 import ClassicHeading from "../../Classic Heading/classicHeading";
 import style from "./category.module.scss";
 import Gallery from "../../Gallery/gallery";
+import Image from "next/image";
+import CustomButton from "../../Custom Button/customButton";
+import CustomCarousel from "../../Custom Carousel/customCarousel";
 
 export default function Category({catDetails}) {
     const catAcf = catDetails.acf;
-    console.log(catAcf);
+    console.log(catAcf.dicono_di_noi);
+    const dicono = catAcf.dicono_di_noi.map((elem, index) => {
+        return  <div className={style.cardDicono} key={`${elem.foto.title}_${index}`}>
+                    <div className={style.top}>
+                        <div className={style.title}><h3 className="ff2">{elem.titolo}</h3></div>
+                        <div className={`${style.subtitle} medium-text`}><span className="ff2">{elem.sottotitolo}</span></div>
+                    </div>
+                    <Image src={elem.foto.url} width={elem.foto.width} height={elem.foto.height} alt={elem.foto.alt} />
+                    <CustomButton className={style.btn} Tag="div" text="Scopri cosa dice di noi" /> 
+                </div>
+    })
     return (
         <>
             <ClassicHeading media={catAcf.video_testata} title={catDetails.name} logo={catAcf.logo} />
@@ -31,6 +44,10 @@ export default function Category({catDetails}) {
             </section>
             <section id={style.fourth} className="boxed">
                 <Gallery images={catAcf.galleria} />
+            </section>
+            <section id={style.fifth} className="boxed">
+                <div className={style.left}><BigText text='Dicono di noi' Tag="h2" /></div>
+                <CustomCarousel className="dicono">{dicono}</CustomCarousel>
             </section>
         </>
     );
