@@ -9,7 +9,6 @@ export async function Header() {
   const menu_items = await fetchAPI("menu-items", {
     'name': 'Main Menu',
   });
-  console.log(menu_items)
   var allItems = menu_items?.map((item) => {
     return (<div className={style.singleItem} key={item.id}><Link href={item.url}>{item.title.rendered}</Link></div>);
   });

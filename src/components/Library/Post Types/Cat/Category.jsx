@@ -6,10 +6,12 @@ import Gallery from "../../Gallery/gallery";
 import Image from "next/image";
 import CustomButton from "../../Custom Button/customButton";
 import CustomCarousel from "../../Custom Carousel/customCarousel";
+import { fetchAPI } from "@/helpers/api/fetch-api";
+import ProductsContainer from "../../Products/Section/productsContainer";
 
-export default function Category({catDetails}) {
+export default async function Category({catDetails}) {
     const catAcf = catDetails.acf;
-    console.log(catAcf.dicono_di_noi);
+    //console.log(catDetails);
     const dicono = catAcf.dicono_di_noi.map((elem, index) => {
         return  <div className={style.cardDicono} key={`${elem.foto.title}_${index}`}>
                     <div className={style.top}>
@@ -20,6 +22,10 @@ export default function Category({catDetails}) {
                     <CustomButton className={style.btn} Tag="div" text="Scopri cosa dice di noi" /> 
                 </div>
     })
+    var products = await fetchAPI('prodotto', {
+        'categoria': catDetails.id,
+        'acf_format': 'standard'
+    });
     return (
         <>
             <ClassicHeading media={catAcf.video_testata} title={catDetails.name} logo={catAcf.logo} />
@@ -32,7 +38,7 @@ export default function Category({catDetails}) {
 
             <section id={style.second} className={`boxed ${style.products}`}>
                 <div className={style.container}>
-                    sezione prodotti
+                    <ProductsContainer products={products} cat={catDetails} />
                 </div>
             </section>
             <section id={style.third} className="boxed">

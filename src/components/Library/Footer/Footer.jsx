@@ -6,7 +6,6 @@ import Paragraph from "../Paragraph/paragraph";
 
 export async function Footer() {
     var widgets = await fetchAPI("widgets", {});
-    console.log(widgets);
     var items = widgets.filter((widget) => widget.sidebar !== "sidebar-bottom").map((widget) => {
         return (<div className="singleCol" key={widget.id}>{parse(widget.rendered)}</div>);
     });  

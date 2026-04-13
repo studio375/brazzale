@@ -7,15 +7,21 @@ import { useStore } from "@/store/useStore";
 export default function ClientHeader({allItems, style}) {
     const ref = useRef(null);
     const lenis = useStore((state) => state.lenis);
-    useEffect (() => {      
-        lenis?.on("scroll", (e) => {
+    useEffect (() => {   
+        if(!lenis) return;  
+
+        const handleScroll = (e) => {
+            if (!ref.current) return;
             const scrollPosition = e.animatedScroll;
             if(scrollPosition > 300){
                 ref.current.style.transform = `translateX(0)`;
             }else{
                 ref.current.style.transform = `translateX(calc(100% + 200px))`; 
             } 
-        });
+        };
+        
+        lenis?.on("scroll", handleScroll);
+        
     }, [lenis]);
     return (
         <header>

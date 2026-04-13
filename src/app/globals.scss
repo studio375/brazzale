@@ -24,6 +24,9 @@ body {
   overflow-x: hidden;
   font-size: var(--font-size);
 }
+*{
+  box-sizing: border-box;
+}
 a{
   color: var(--foreground);
   text-decoration: none;  
