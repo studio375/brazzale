@@ -1,0 +1,137 @@
+import BigText from "@/components/Library/Big Text/bigText";
+import { fetchAPI, resolveSlug } from "@/helpers/api/fetch-api";
+import { notFound } from "next/navigation";
+import style from './product.module.scss';
+import Image from "next/image";
+import parse from "html-react-parser";
+import Paragraph from "@/components/Library/Paragraph/paragraph";
+import CustomButton from "@/components/Library/Custom Button/customButton";
+import Carousel from "@/components/Library/Carousel/carousel";
+import CustomCarousel from "@/components/Library/Custom Carousel/customCarousel";
+
+export default async function Page({params}) {
+    const {slug, product} = await params;
+    console.log(product);
+    const prodotto = await fetchAPI('prodotto', {
+        slug: product,
+        acf_format: "standard",
+        _embed: true
+    });
+    var cat = await fetchAPI('categoria', {
+        slug: slug,
+        acf_format: 'standard'
+    });
+    if(!prodotto || !cat) notFound();   
+   
+    const img = prodotto._embedded['wp:featuredmedia'][0]; //thumbnail
+    const pesi = prodotto._embedded["wp:term"][2]; //pesi
+    var printPesi = pesi.map((elem) => {
+        return <div className={style.singlePeso} key={`${elem.id}`}><span>{elem.name}</span><span className={style.divisor}>|</span></div>;
+    });
+    var brand = prodotto._embedded["wp:term"][1][0]; 
+    var logoBrand = brand.logo_completo;
+
+    var imgSx = prodotto.acf.immagine_sx;
+    var imgDx = prodotto.acf.immagine_dx;
+    var schedaNutrizionale = [
+        {label: 'Energia', val: prodotto.acf.energia},
+        {label: 'Proteine', val: prodotto.acf.proteine},
+        {
+            type: 'multiple',
+            values: [
+                {label: 'Carboidrati', val: prodotto.acf.carboidrati},
+                {label: 'di cui zuccheri', val: prodotto.acf.di_cui_zuccheri}
+            ]
+        },
+        {
+            type: 'multiple',
+            values: [
+                {label: 'Grassi', val: prodotto.acf.grassi},
+                {label: 'di cui acidi grassi saturi', val: prodotto.acf.di_cui_acidi_grassi_saturi}
+            ]
+        },
+        {label: 'Sale', val: prodotto.acf.sale},
+        {label: `Mat. Grassa ${prodotto.acf.mat_grassa}%`, val:''}
+    ];
+    
+    var printScheda = schedaNutrizionale.map((row, index) => {
+        if(row.type && row.type == 'multiple'){
+            return <div className={`${style.singleRow} ${style.multiple}`} key={`row_${index}`}>
+                <div className={style.label}>
+                    <div className={style.main}><span>{row.values[0].label}</span></div>
+                    <div className={style.sub}><span>{row.values[1].label}</span></div>
+                </div>
+                <div className={style.value}>
+                    <div className={style.main}><span>{parse(row.values[0].val)}</span></div>
+                    <div className={style.sub}><span>{parse(row.values[1].val)}</span></div>
+                </div>
+            </div>
+        }
+        return  <div className={style.singleRow} key={`row_${index}`}>
+                    <div className={style.label}><span>{parse(row.label)}</span></div>
+                    <div className={style.value}><span>{parse(row.val)}</span></div>
+                </div>
+    })
+
+    var imgCorrelati = prodotto.acf.immagine_prodotti_correlati;
+    var slides = prodotto.acf.prodotti_correlati && await Promise.all(prodotto.acf.prodotti_correlati.map(async function (prod){
+        var product = await fetchAPI('prodotto', {
+            slug: prod.post_name,
+            acf_format: "standard",
+            _embed: true
+        });
+        return {
+            type:'product-card',
+            product: product
+        };
+    }));
+    
+    var ricette = await fetchAPI('ricetta', {
+        acf_format: 'standard',
+        _embed: true
+    });
+    const printRicette = ricette.map(elem => {
+        var img = elem._embedded['wp:featuredmedia'][0];
+        return <div className={style.recipeCard} key={elem.id}>
+            <div className={style.title}><h2>{elem.title.rendered}</h2></div>
+            <div className={style.date}><span>{elem.date}</span></div>
+            <Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
+        </div>
+    })
+    return <>
+        <section id={style.heading} className={`boxed`}>
+            <div className={style.left}>
+                <Image className={style.brandLogo} src={logoBrand.url} width={logoBrand.width} height={logoBrand.height} alt={logoBrand.alt || brand.name} />
+                <h1>{parse(prodotto.title.rendered)}</h1>
+                <div className={style.pesi}>{printPesi}</div>
+            </div>
+            <div className={style.center}><Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text || prodotto.title.rendered} /></div>
+            <div className={style.right}><Paragraph text={prodotto.acf.testo_colonna_dx}/></div>
+        </section>
+        <section id={style.first} className={`big-boxed`} style={{backgroundImage: `url(${(prodotto.acf.immagine_filigrana)?prodotto.acf.immagine_filigrana?.url:''})`}}>
+            <div className={style.left}>{imgSx && <Image src={imgSx.url} width={imgSx.width} height={imgSx.height} alt={imgSx.alt} />}</div>
+            <div className={style.center}>
+                <div className={style.top}>
+                    <h2>Ingredienti</h2>
+                    <Paragraph className={style.par} text={prodotto.acf.label_ingredienti}/>
+                    <CustomButton link={prodotto.acf.scheda_pdf.url} text={'Scheda PDF'} target={'_blank'} />
+                </div>
+                <div className={style.bottom}>
+                    <h2>Dichiarazione nutrizionale</h2>
+                    <div className={style.scheda}>{printScheda}</div>
+                </div>
+            </div>
+            <div className={style.right}>{imgDx && <Image src={imgDx.url} width={imgDx.width} height={imgDx.height} alt={imgDx.alt} />}</div>
+        </section>
+        <section id={style.second}>
+            <div className={style.left}>{imgCorrelati && <Image src={imgCorrelati.url} width={imgCorrelati.width} height={imgCorrelati.height} alt={imgCorrelati.alt} />}</div>
+            <div className={style.right}>
+                <div className={style.title}><h2 className="italic">Potrebbe interessarti</h2></div>
+                {slides && <Carousel slides={slides} />}
+            </div> 
+        </section>
+        <section id={style.third}>
+            <CustomCarousel className={`big-boxed`} bottomElement={<CustomButton link={'#'} text={'Vedi tutte le ricette'} dotsDirection="right" />} bottomBoxedClass="big-boxed">{printRicette}</CustomCarousel>
+        </section>
+    </>;
+}

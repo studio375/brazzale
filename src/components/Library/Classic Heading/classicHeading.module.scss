@@ -4,7 +4,7 @@
         position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; width: 100%; text-align: center; z-index: 2;
     }
     .mediaContainer{
-        border-bottom-left-radius: 100px; border-bottom-right-radius: 100px; overflow: hidden; position: relative; height: 100%; width: 100%;
+        border-bottom-left-radius: var(--site-radius); border-bottom-right-radius: var(--site-radius); overflow: hidden; position: relative; height: 100%; width: 100%;
         video, img{
             width: 100%; height: 100%; object-fit: cover;
         }

@@ -1,12 +1,29 @@
 .customCarouselSection{
+    display: flex; align-items: flex-start; justify-content: flex-start; gap: 30px; height: auto; position: relative;
+    >*{
+        min-width: 500px; width: 500px; padding-left: 30px; position: relative; transform-origin: right;
+        &::before{
+            content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 100%; background-color: #B8B5B1;
+        }
+        &:first-child{min-width: 600px; width: 600px;}
+        img{width: 100%; height: auto;}
+    }
     &:global(.dicono){
-        display: flex; align-items: flex-start; justify-content: flex-start; gap: 30px; height: 100vh;
         >*{
-            min-width: 350px; width: 350px; padding-left: 30px; position: relative; transform-origin: right;
-            &::before{
-                content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 100%; background-color: #B8B5B1;
-            }
+            min-width: 350px; width: 350px;
             &:first-child{min-width: 550px; width: 550px;}
+        }
+    }
+    .bottomElement{
+        position: absolute; left: 0; bottom: 0; width: 100%; min-width: 100%; display: flex; justify-content: flex-end;
+        .slideCounter{
+            display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 5px;
+            .progressBar{
+                width: 200px; height: 5px; border-radius: 50px; background-color: color-mix(in srgb, var(--main-color) 20%, transparent); z-index: 1; display: block; position: relative; overflow: hidden;
+                .progress{
+                    position: absolute; left: 0; top: 0; height: 100%; background-color: var(--main-color); transition: all 1s ease-out;
+                }
+            }
         }
     }
 }

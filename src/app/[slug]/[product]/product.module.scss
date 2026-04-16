@@ -1,0 +1,70 @@
+#heading{
+    background: var(--bg-gradient); padding-top: 260px; display: flex; align-items: center; padding-bottom: 120px; border-bottom-left-radius: var(--site-radius); border-bottom-right-radius: var(--site-radius);
+    .left{
+        width: 30%; display: flex; flex-direction: column; align-items: flex-start;
+        .brandLogo{margin-bottom: 50px;}
+        h1{color: var(--main-color);}
+        .pesi{
+            display: flex; align-items: center; justify-content: flex-start; margin-top: 75px;
+            .singlePeso{
+                display: flex; align-items: center; justify-content: flex-start;
+                .divisor{margin: 0 10px; display: block;}
+                &:last-child .divisor{display: none;}   
+            }
+        }
+    }
+    .center{
+        width: 40%; padding-left: 50px; position: relative;
+        img{width: 100%; height: auto;}
+    }
+    .right{
+        width: 30%; padding-left: 120px;
+        :global(.italic){margin: 30px 0; color: var(--main-color); font-size: 20px; display: block;}
+    }
+}
+
+#first{
+    display: flex; align-items: center; justify-content: flex-start; padding-top: 76px; padding-bottom: 71px;
+    .left, .right{width: calc(50% - 400px); position: relative; img{width: 100%; height: auto;}}
+    .center{
+        width: 800px; padding: 0 130px; display: flex; flex-direction: column; align-items: center; gap: 85px;
+        .top{
+            h2{text-align: center;}
+            width: 100%; display: flex; flex-direction: column; align-items: center; 
+            .par{display: block; margin: 30px 0; text-align: center;}
+        }
+        .bottom{
+            width: 500px; display: flex; flex-direction: column; align-items: center; gap: 40px; position: relative;
+            .scheda{
+                display: flex; flex-direction: column; align-items: center; width: 100%;
+                .singleRow{
+                    width: 100%; padding: 10px 18px 12px; background-color: #3333330D; display: flex; align-items: center; justify-content: space-between; border-radius: 5px;
+                    &:nth-child(2n){background-color: #fff;}
+                    &.multiple{
+                        .label, .value{display: flex; flex-direction: column; align-items: flex-start; gap: 4px;}
+                    }
+                    &:last-child *{font-size: 14px;}
+                }
+            }
+        }
+    }
+}
+#second{
+    display: flex; align-items: stretch; justify-content: flex-start; background: var(--bg-gradient); width: 100%; border-bottom-right-radius: var(--site-radius); border-bottom-left-radius: var(--site-radius); overflow: hidden;
+    .left{width: 60%; height: 90vh; position: relative; img{width: 100%; height: 100%; object-fit: cover; border-top-right-radius: var(--site-radius); border-bottom-right-radius: var(--site-radius); object-position: center;}}
+    .right{
+        width: 40%; padding: 70px; position: relative;
+        :global(.productCard){background: #0000;}
+        :global(.carousel-container .carousel-nav){
+            bottom: 100%; right: 0; left: auto; top: auto; transform: unset;
+        }
+    }
+}
+#third{
+    margin-top: 150px;
+    .recipeCard{
+        display: flex; align-items: flex-start; flex-direction: column;
+        .date{margin-top: 190px; margin-bottom: 10px;}
+        img{border-radius: 10px; border-bottom-right-radius: 70px;}
+    }
+}

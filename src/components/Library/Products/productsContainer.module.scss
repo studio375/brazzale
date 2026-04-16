@@ -1,29 +1,12 @@
 .productContainer{
     display: flex; align-items: stretch; justify-content: flex-start; flex-wrap: wrap; gap: 40px 20px;
-    .productCard{
-        background-color: #D8CEC8; border-radius: 10px; border-bottom-right-radius: 100px; width: calc((100% - 60px) / 4);
-        a{
-            padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%;
-            img{width: 100%; height: auto;}
-            >span{margin-top: 54px; color: var(--main-color);}
-            .pesi{
-                display: flex; align-items: center; justify-content: flex-start; margin-top: 20px;
-                .singlePeso{
-                    display: flex; align-items: center; justify-content: flex-start;
-                    .divisor{margin: 0 10px; display: block;}
-                    &:last-child .divisor{display: none;}
-                }
-                
+    .singleCol{
+        border-radius: 10px; border-bottom-right-radius: 100px; width: calc((100% - 60px) / 4);
+        &.imageSlot{
+            height: auto; object-fit: cover; 
+            &[data-slots="2"]{
+                width: calc((100% - 20px) / 2);
             }
-        }
-    }
-    .imageSlot{
-        height: auto;
-        &[data-slots="2"]{
-            width: calc(100% - 10px);
-        }
-        &[data-slots="1"]{
-            width: calc((100% - 60px) / 4);
         }
     }
 }

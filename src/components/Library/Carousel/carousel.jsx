@@ -1,0 +1,55 @@
+"use client"
+import React, { useEffect, useRef, useState } from 'react';
+import { Navigation, Pagination} from 'swiper/modules';
+import { Swiper, SwiperSlide, useSwiper } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import Image from 'next/image';
+import ProductCard from '../Products/Card/productCard';
+import ButtonDots from '../Button Dots/buttonDots';
+
+export default function Carousel({slides, ...props}){
+    const swiperRef = useRef(null);
+    const [currentSlide, setCurrentSlide] = useState(1);
+    const prev = useRef(null);
+    const next = useRef(null);
+    return <div className='carousel-container'>
+        <div className="carousel-nav">
+            <div ref={prev} className='prev arrow' onClick={() => swiperRef.current.slidePrev()}><ButtonDots direction='left'/></div>
+            <div className='number unselectable'>{currentSlide} / {slides?.length}</div>
+            <div ref={next} className='next arrow' onClick={() => swiperRef.current.slideNext()}><ButtonDots /></div>
+        </div>
+        <Swiper 
+            onSwiper={(swiper) => (swiperRef.current = swiper)}
+            onSlideChange={() => {
+                    prev.current.style.opacity = 1;
+                    next.current.style.opacity = 1;
+                    var newSlide = swiperRef.current.activeIndex + 1;
+                    setCurrentSlide(newSlide);
+                    if(newSlide == slides.length){
+                        next.current.style.opacity = 0.4;
+                    }
+                    if(newSlide == 1){
+                        prev.current.style.opacity = 0.4;
+                    }
+                }
+            }
+            slidesPerView={1} 
+            navigation={false} 
+            {...props}
+           >
+            {
+                slides.map(slide => {
+                    if(slide.type == 'image'){
+                        var img = slide.img;
+                        return <SwiperSlide><Image src={img.url} width={img.width} height={img.height} alt={img.alt}/></SwiperSlide>
+                    }
+                    if(slide.type == 'product-card'){
+                        return <SwiperSlide><ProductCard product={slide.product} /></SwiperSlide>
+                    }
+                })
+            }
+        </Swiper>
+    </div>;
+}
