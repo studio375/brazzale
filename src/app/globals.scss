@@ -4,6 +4,7 @@
   --background: #ffffff;
   --foreground: #333333;
   --main-color: #023B7C;
+  --seconday-color: #70675D;
   --bg-gradient: linear-gradient(#D8CEC8, #DEDCD4, #E3DDD2);
   --font-size: 18px;
   --site-radius: 100px;
@@ -73,7 +74,7 @@ h3, .h3{font-size: 36px; line-height: 40px; margin: 0;}
 .carousel-container{
   position: relative;
   .carousel-nav{
-    position: absolute; top: 100%; left: 50%; transform: translate(-50%, 50px); display: flex; align-self: center; gap: 10px;
+    position: absolute; top: 100%; left: 50%; transform: translate(-50%, 50px); display: flex; align-self: center; gap: 10px; z-index: 99;
     .number{width: 50px; text-align: center; font-family: var(--font-bethany); color: #747372; }
     .arrow{cursor: pointer; &.prev{opacity: 0.4;}}
   }

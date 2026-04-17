@@ -25,18 +25,18 @@ export default function ClientHeader({allItems, style}) {
     }, [lenis]);
     return (
         <header>
-            <div className={`${style.absoluteHeader} ${style.headerContent}`}>
+            <div className={`${style.absoluteHeader} ${style.headerContent} absolute-header`}>
                 <Link href="/"><Image src="/brazzale_logo.svg" alt="Brazzale" className={style.logo} width={127} height={80}/></Link>
                 <div className={style.rightElements}>
-                    <div className={`${style.menuContainer} ${style.blurredContainer}`}>{allItems}</div>
-                    <div className={`${style.langSelector} ${style.blurredContainer}`}><span>ITA</span></div>
+                    <div className={`${style.menuContainer} ${style.blurredContainer} blurred-container`}>{allItems}</div>
+                    <div className={`${style.langSelector} ${style.blurredContainer} blurred-container`}><span>ITA</span></div>
                 </div>
             </div>
-            <div className={`${style.fixedHeader} ${style.headerContent}`}>
+            <div className={`${style.fixedHeader} ${style.headerContent} fixed-header`}>
                 <Link href="/"><Image src="/brazzale_logo.svg" alt="Brazzale" className={style.logo} width={127} height={80}/></Link>
                 <div className={style.rightElements} ref={ref}>
-                    <div className={`${style.menuContainer} ${style.blurredContainer}`}>MENU</div>
-                    <div className={`${style.langSelector} ${style.blurredContainer}`}><span>ITA</span></div> 
+                    <div className={`${style.menuContainer} ${style.blurredContainer} blurred-container`}>MENU</div>
+                    <div className={`${style.langSelector} ${style.blurredContainer} blurred-container`}><span>ITA</span></div> 
                 </div>
             </div>
         </header>

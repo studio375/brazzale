@@ -56,7 +56,9 @@ export default async function Brand({brandDetails}) {
             )}
             {
                 (brandAcf.galleria) &&  <section id={style.fourth} className="boxed">
-                                            <Gallery images={brandAcf.galleria} />
+                                            {
+                                                (brandAcf.galleria.length > 1)?<Gallery images={brandAcf.galleria} />:<Image src={brandAcf.galleria[0].url} width={brandAcf.galleria[0].width} height={brandAcf.galleria[0].height} alt={brandAcf.galleria[0].alt} />
+                                            }
                                         </section>
             }
             {

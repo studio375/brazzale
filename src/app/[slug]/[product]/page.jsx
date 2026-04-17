@@ -8,10 +8,11 @@ import Paragraph from "@/components/Library/Paragraph/paragraph";
 import CustomButton from "@/components/Library/Custom Button/customButton";
 import Carousel from "@/components/Library/Carousel/carousel";
 import CustomCarousel from "@/components/Library/Custom Carousel/customCarousel";
+import ButtonDots from "@/components/Library/Button Dots/buttonDots";
+import Wave from "@/components/Library/Classic Heading/wave";
 
 export default async function Page({params}) {
     const {slug, product} = await params;
-    console.log(product);
     const prodotto = await fetchAPI('prodotto', {
         slug: product,
         acf_format: "standard",
@@ -23,14 +24,27 @@ export default async function Page({params}) {
     });
     if(!prodotto || !cat) notFound();   
    
-    const img = prodotto._embedded['wp:featuredmedia'][0]; //thumbnail
+    //gallery / immagine iniziale
+    const img = prodotto._embedded['wp:featuredmedia']; //thumbnail
+    var gallery = prodotto.acf.galleria_prodotto?img.concat(prodotto.acf.galleria_prodotto):img;
+    gallery = gallery.map(elem => {
+        return {
+            type: 'image',
+            img: elem
+        };
+    });
+    
+    //pesi
     const pesi = prodotto._embedded["wp:term"][2]; //pesi
     var printPesi = pesi.map((elem) => {
         return <div className={style.singlePeso} key={`${elem.id}`}><span>{elem.name}</span><span className={style.divisor}>|</span></div>;
     });
+
+    //brand
     var brand = prodotto._embedded["wp:term"][1][0]; 
     var logoBrand = brand.logo_completo;
 
+    //seconda sezione immagini + scheda nut.
     var imgSx = prodotto.acf.immagine_sx;
     var imgDx = prodotto.acf.immagine_dx;
     var schedaNutrizionale = [
@@ -53,7 +67,6 @@ export default async function Page({params}) {
         {label: 'Sale', val: prodotto.acf.sale},
         {label: `Mat. Grassa ${prodotto.acf.mat_grassa}%`, val:''}
     ];
-    
     var printScheda = schedaNutrizionale.map((row, index) => {
         if(row.type && row.type == 'multiple'){
             return <div className={`${style.singleRow} ${style.multiple}`} key={`row_${index}`}>
@@ -73,6 +86,7 @@ export default async function Page({params}) {
                 </div>
     })
 
+    //correlati
     var imgCorrelati = prodotto.acf.immagine_prodotti_correlati;
     var slides = prodotto.acf.prodotti_correlati && await Promise.all(prodotto.acf.prodotti_correlati.map(async function (prod){
         var product = await fetchAPI('prodotto', {
@@ -86,9 +100,20 @@ export default async function Page({params}) {
         };
     }));
     
+    //ricette
     var ricette = await fetchAPI('ricetta', {
         acf_format: 'standard',
-        _embed: true
+        _embed: true,
+        meta_query: {
+            relation: 'AND',
+            queries: [
+                {
+                    key: 'prodotti_di_riferimento',
+                    value: `${prodotto.id}`,
+                    compare: 'LIKE'
+                }
+            ]
+        }
     });
     const printRicette = ricette.map(elem => {
         var img = elem._embedded['wp:featuredmedia'][0];
@@ -98,6 +123,7 @@ export default async function Page({params}) {
             <Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
         </div>
     })
+
     return <>
         <section id={style.heading} className={`boxed`}>
             <div className={style.left}>
@@ -105,8 +131,9 @@ export default async function Page({params}) {
                 <h1>{parse(prodotto.title.rendered)}</h1>
                 <div className={style.pesi}>{printPesi}</div>
             </div>
-            <div className={style.center}><Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text || prodotto.title.rendered} /></div>
+            <div className={style.center}><Carousel slides={gallery} /></div>
             <div className={style.right}><Paragraph text={prodotto.acf.testo_colonna_dx}/></div>
+            <div className={style.bottom}><div className={style.wrapper}><Wave color='#fff' /><ButtonDots direction="bottom" color="#023B7C"/></div></div>
         </section>
         <section id={style.first} className={`big-boxed`} style={{backgroundImage: `url(${(prodotto.acf.immagine_filigrana)?prodotto.acf.immagine_filigrana?.url:''})`}}>
             <div className={style.left}>{imgSx && <Image src={imgSx.url} width={imgSx.width} height={imgSx.height} alt={imgSx.alt} />}</div>

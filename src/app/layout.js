@@ -40,6 +40,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  console.log(children);
   return (
     <html lang="it-IT">
       <body className={`${Aeonik.variable} ${Bethany.variable} antialiased`}>
