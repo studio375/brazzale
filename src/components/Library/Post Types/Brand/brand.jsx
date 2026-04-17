@@ -29,6 +29,7 @@ export default async function Brand({brandDetails}) {
         'acf_format': 'standard',
         '_embed':true
     });
+
     return (
         <>
             <ClassicHeading media={brandAcf.video_testata} title={brandDetails.name} logo={brandAcf.logo} />

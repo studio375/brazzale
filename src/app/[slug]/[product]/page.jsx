@@ -10,6 +10,7 @@ import Carousel from "@/components/Library/Carousel/carousel";
 import CustomCarousel from "@/components/Library/Custom Carousel/customCarousel";
 import ButtonDots from "@/components/Library/Button Dots/buttonDots";
 import Wave from "@/components/Library/Classic Heading/wave";
+import { getFormatter } from "next-intl/server";
 
 export default async function Page({params}) {
     const {slug, product} = await params;
@@ -40,9 +41,10 @@ export default async function Page({params}) {
         return <div className={style.singlePeso} key={`${elem.id}`}><span>{elem.name}</span><span className={style.divisor}>|</span></div>;
     });
 
-    //brand
+    //brand + altri loghi
     var brand = prodotto._embedded["wp:term"][1][0]; 
     var logoBrand = brand.logo_completo;
+    var altri_loghi = prodotto.acf.altri_loghi;
 
     //seconda sezione immagini + scheda nut.
     var imgSx = prodotto.acf.immagine_sx;
@@ -115,10 +117,14 @@ export default async function Page({params}) {
             ]
         }
     });
+
+    // const format = await getFormatter();
     const printRicette = ricette.map(elem => {
         var img = elem._embedded['wp:featuredmedia'][0];
+        // const dateTime = new Date(elem.date);  
+        // format.dateTime(dateTime, {day:'numeric', month: 'numeric', year: 'numeric'})
         return <div className={style.recipeCard} key={elem.id}>
-            <div className={style.title}><h2>{elem.title.rendered}</h2></div>
+            <div className={style.title}><h2 className={`secondary-color`}>{elem.title.rendered}</h2></div>
             <div className={style.date}><span>{elem.date}</span></div>
             <Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
         </div>
@@ -128,11 +134,19 @@ export default async function Page({params}) {
         <section id={style.heading} className={`boxed`}>
             <div className={style.left}>
                 <Image className={style.brandLogo} src={logoBrand.url} width={logoBrand.width} height={logoBrand.height} alt={logoBrand.alt || brand.name} />
+                {
+                    altri_loghi && altri_loghi.map(elem => {
+                        return <Image key={elem.id} className={style.otherLogo} src={elem.url} width={elem.width} height={elem.height} alt={elem.alt || brand.name} />
+                    })
+                }
                 <h1>{parse(prodotto.title.rendered)}</h1>
                 <div className={style.pesi}>{printPesi}</div>
             </div>
             <div className={style.center}><Carousel slides={gallery} /></div>
-            <div className={style.right}><Paragraph text={prodotto.acf.testo_colonna_dx}/></div>
+            <div className={style.right}>
+                <Paragraph text={prodotto.acf.testo_colonna_dx}/>
+                {prodotto.acf.vegetarian_society_approved && <Image className={style.vegetarian} src="/vegetarian-society.png" width="110" height="65" alt="Vegetarian Society Approved" />}
+            </div>
             <div className={style.bottom}><div className={style.wrapper}><Wave color='#fff' /><ButtonDots direction="bottom" color="#023B7C"/></div></div>
         </section>
         <section id={style.first} className={`big-boxed`} style={{backgroundImage: `url(${(prodotto.acf.immagine_filigrana)?prodotto.acf.immagine_filigrana?.url:''})`}}>

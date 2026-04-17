@@ -43,7 +43,7 @@ export default function Carousel({slides, ...props}){
                 slides.map(slide => {
                     if(slide.type == 'image'){
                         var img = slide.img;
-                        return <SwiperSlide><Image src={img.url || img.source_url} width={img.width || img.media_details.width} height={img.height || img.media_details.height} alt={img.alt || img.alt_text}/></SwiperSlide>
+                        return <SwiperSlide><Image src={img.url || img.source_url} width={img.width || img.media_details.width} height={img.height || img.media_details.height} alt={img.alt || img.alt_text || img.title}/></SwiperSlide>
                     }
                     if(slide.type == 'product-card'){
                         return <SwiperSlide><ProductCard product={slide.product} /></SwiperSlide>

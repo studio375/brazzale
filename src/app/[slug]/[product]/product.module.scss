@@ -6,8 +6,8 @@
     background: var(--bg-gradient); padding-top: 260px; display: flex; align-items: center; padding-bottom: 120px; border-bottom-left-radius: var(--site-radius); border-bottom-right-radius: var(--site-radius); position: relative;
     .left{
         width: 30%; display: flex; flex-direction: column; align-items: flex-start;
-        .brandLogo{margin-bottom: 50px;}
-        h1{color: var(--main-color);}
+        .otherLogo{margin-top: 20px;}
+        h1{color: var(--main-color); margin-top: 50px;}
         .pesi{
             display: flex; align-items: center; justify-content: flex-start; margin-top: 75px;
             .singlePeso{
@@ -25,6 +25,7 @@
     .right{
         width: 30%; padding-left: 120px;
         :global(.italic){margin: 30px 0; color: var(--main-color); font-size: 20px; display: block;}
+        .vegetarian{width: 110px; height: auto; margin-top: 50px;}
     }
     .bottom{
         position: absolute; bottom: 0px; left: 50%; transform: translate(-50%, 0%); z-index: 2;

@@ -4,7 +4,7 @@
   --background: #ffffff;
   --foreground: #333333;
   --main-color: #023B7C;
-  --seconday-color: #70675D;
+  --secondary-color: #70675D;
   --bg-gradient: linear-gradient(#D8CEC8, #DEDCD4, #E3DDD2);
   --font-size: 18px;
   --site-radius: 100px;
@@ -51,7 +51,7 @@ h3, .h3{font-size: 36px; line-height: 40px; margin: 0;}
 .ff2{font-family: var(--font-bethany); font-weight: 400;}
 .strong, .bold{font-weight: 700;}
 .unselectable{user-select: none; -moz-user-select: none; -khtml-user-select: none; -webkit-user-select: none; -o-user-select: none;}
-
+.secondary-color{color: var(--secondary-color);}
 
 //common elements
 .pin-spacer{pointer-events: none !important; >*{pointer-events: all !important;}}
