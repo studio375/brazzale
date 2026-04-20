@@ -10,7 +10,6 @@ import Carousel from "@/components/Library/Carousel/carousel";
 import CustomCarousel from "@/components/Library/Custom Carousel/customCarousel";
 import ButtonDots from "@/components/Library/Button Dots/buttonDots";
 import Wave from "@/components/Library/Classic Heading/wave";
-import { getFormatter } from "next-intl/server";
 
 export default async function Page({params}) {
     const {slug, product} = await params;
@@ -123,9 +122,10 @@ export default async function Page({params}) {
         var img = elem._embedded['wp:featuredmedia'][0];
         // const dateTime = new Date(elem.date);  
         // format.dateTime(dateTime, {day:'numeric', month: 'numeric', year: 'numeric'})
+        const dateFormatted = new Date(elem.date).toLocaleDateString("it-IT", {day: "2-digit",month: "2-digit",year: "numeric"}).replaceAll("/", ".");
         return <div className={style.recipeCard} key={elem.id}>
             <div className={style.title}><h2 className={`secondary-color`}>{elem.title.rendered}</h2></div>
-            <div className={style.date}><span>{elem.date}</span></div>
+            <div className={style.date}><span>{dateFormatted}</span></div>
             <Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
         </div>
     })
