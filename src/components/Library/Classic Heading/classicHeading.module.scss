@@ -13,17 +13,11 @@
         }
     }
     .logo{
-        position: absolute; bottom: 0px; left: 50%; transform: translate(-50%, 0%); z-index: 2;
-        // &::before{
-        //     content: ''; position: relative; display: block; background-image: url(/wave.svg); background-repeat: no-repeat; background-size: contain; width: 515px; height: 90px; z-index: -1;
-        // }
         .logoWrapper{
-            position: relative; z-index: 999; display: flex; transform: translateY(2px);
             svg{
                 position: relative;
                 path:last-of-type{opacity: 0; stroke: #DEDCD4; stroke-width: 10px; stroke-dasharray: 3900; stroke-dashoffset:3900;}
             }
-            img{transform-origin: top; left: 50%; top: 50%; transform: translate(-50%, calc(-50% + 40px)); position: absolute;}
         }
     }
 }

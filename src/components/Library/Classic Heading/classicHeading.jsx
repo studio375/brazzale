@@ -72,7 +72,13 @@ export default function ClassicHeading({media, title, logo = null}) {
         <section className={style.classicHeading}>
             <div className={style.mediaContainer}>{printMedia}</div>
             <h1>{title}</h1>
-            {logo && <div className={style.logo} ref={ref}><div className={style.logoWrapper}><Wave color='#fff' /><Image src={logo.url} alt={logo.alt} width={logo.width} height={logo.height} /></div></div>}
+            {logo && <div className={`${style.logo} absolute bottom-0 left-[50%] translate-x-[-50%] z-[2]`} ref={ref}> 
+                        <div className={`${style.logoWrapper} relative z-[999] flex translate-y-[2px]`}>
+                            <Wave color='#fff' />
+                            <Image className="absolute origin-top left-[50%] top-[50%] translate-x-[-50%] translate-y-[calc(-50%+40px)]" src={logo.url} alt={logo.alt} width={logo.width} height={logo.height} />
+                        </div>
+                    </div>
+            }
         </section>
     );
 }   

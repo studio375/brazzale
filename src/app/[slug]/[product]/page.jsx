@@ -37,7 +37,7 @@ export default async function Page({params}) {
     //pesi
     const pesi = prodotto._embedded["wp:term"][2]; //pesi
     var printPesi = pesi.map((elem) => {
-        return <div className={style.singlePeso} key={`${elem.id}`}><span>{elem.name}</span><span className={style.divisor}>|</span></div>;
+        return <div className={`flex items-center justify-start last:[&>.divisor]:hidden`} key={`${elem.id}`}><span>{elem.name}</span><span className={`divisor mx-1 block`}>|</span></div>;
     });
 
     //brand + altri loghi
@@ -123,24 +123,25 @@ export default async function Page({params}) {
         // const dateTime = new Date(elem.date);  
         // format.dateTime(dateTime, {day:'numeric', month: 'numeric', year: 'numeric'})
         const dateFormatted = new Date(elem.date).toLocaleDateString("it-IT", {day: "2-digit",month: "2-digit",year: "numeric"}).replaceAll("/", ".");
-        return <div className={style.recipeCard} key={elem.id}>
-            <div className={style.title}><h2 className={`secondary-color`}>{elem.title.rendered}</h2></div>
-            <div className={style.date}><span>{dateFormatted}</span></div>
-            <Image src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
+        return <div className={`flex items-start flex-col`} key={elem.id}>
+            <div className={`relative`}><h2 className={`!text-[var(--color-secondary)]`}>{elem.title.rendered}</h2></div>
+            <div className={`mt-19 mb-1`}><span>{dateFormatted}</span></div>
+            <Image className="rounded-[10px] rounded-br-[70px]" src={img.source_url} width={img.media_details.width} height={img.media_details.height} alt={img.alt_text} />
         </div>
     })
 
     return <>
-        <section id={style.heading} className={`boxed`}>
-            <div className={style.left}>
-                <Image className={style.brandLogo} src={logoBrand.url} width={logoBrand.width} height={logoBrand.height} alt={logoBrand.alt || brand.name} />
+        <section id={style.heading} className={`boxed relative w-full gradient pt-26 pb-12 flex items-center rounded-bl-[var(--site-radius)] rounded-br-[var(--site-radius)]`}>
+            <div className={`w-[30%] flex flex-col items-start`}>
+                {/* Logo principale brand */}
+                <Image src={logoBrand.url} width={logoBrand.width} height={logoBrand.height} alt={logoBrand.alt || brand.name} />
                 {
                     altri_loghi && altri_loghi.map(elem => {
-                        return <Image key={elem.id} className={style.otherLogo} src={elem.url} width={elem.width} height={elem.height} alt={elem.alt || brand.name} />
+                        return <Image key={elem.id} className={`mt-2`} src={elem.url} width={elem.width} height={elem.height} alt={elem.alt || brand.name} />
                     })
                 }
-                <h1>{parse(prodotto.title.rendered)}</h1>
-                <div className={style.pesi}>{printPesi}</div>
+                <h1 className="block !mt-5 text-[var(--main-color)]">{parse(prodotto.title.rendered)}</h1>
+                <div className={`flex items-center justify-start mt-[75px]`}>{printPesi}</div>
             </div>
             <div className={style.center}><Carousel slides={gallery} /></div>
             <div className={style.right}>

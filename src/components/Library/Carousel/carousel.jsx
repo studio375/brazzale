@@ -14,11 +14,11 @@ export default function Carousel({slides, ...props}){
     const [currentSlide, setCurrentSlide] = useState(1);
     const prev = useRef(null);
     const next = useRef(null);
-    return <div className='carousel-container'>
-        <div className="carousel-nav">
-            <div ref={prev} className='prev arrow' onClick={() => swiperRef.current.slidePrev()}><ButtonDots direction='left'/></div>
-            <div className='number unselectable'>{currentSlide} / {slides?.length}</div>
-            <div ref={next} className='next arrow' onClick={() => swiperRef.current.slideNext()}><ButtonDots /></div>
+    return <div className='carousel-container relative'>
+        <div className="carousel-nav absolute top-[100%] left-[50%] translate-x-[-50%] translate-y-[50%] flex items-center gap-1 z-[99]">
+            <div ref={prev} className='prev opacity-40 arrow cursor-pointer' onClick={() => swiperRef.current.slidePrev()}><ButtonDots direction='left'/></div>
+            <div className='number unselectable w-5 text-center font-bethany text-[#747372]'>{currentSlide} / {slides?.length}</div>
+            <div ref={next} className='next arrow cursor-pointer' onClick={() => swiperRef.current.slideNext()}><ButtonDots /></div>
         </div>
         <Swiper 
             onSwiper={(swiper) => (swiperRef.current = swiper)}

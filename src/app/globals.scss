@@ -1,4 +1,4 @@
-
+@import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -8,11 +8,14 @@
   --bg-gradient: linear-gradient(#D8CEC8, #DEDCD4, #E3DDD2);
   --font-size: 18px;
   --site-radius: 100px;
+  --spacing: 10px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-main: var(--main-color);
+  --color-secondary: var(--secondary-color);
   --font-aeonik: var(--font-aeonik);
   --font-bethany: var(--font-bethany);
   --font-size: 18px;
@@ -52,7 +55,8 @@ h3, .h3{font-size: 36px; line-height: 40px; margin: 0;}
 .strong, .bold{font-weight: 700;}
 .unselectable{user-select: none; -moz-user-select: none; -khtml-user-select: none; -webkit-user-select: none; -o-user-select: none;}
 .secondary-color{color: var(--secondary-color);}
-
+.gradient{background: var(--bg-gradient);}
+.font-bethany{font-family: var(--font-bethany);}
 //common elements
 .pin-spacer{pointer-events: none !important; >*{pointer-events: all !important;}}
 .productCard{
@@ -71,23 +75,8 @@ h3, .h3{font-size: 36px; line-height: 40px; margin: 0;}
     }
   }
 }
-.carousel-container{
-  position: relative;
-  .carousel-nav{
-    position: absolute; top: 100%; left: 50%; transform: translate(-50%, 50px); display: flex; align-self: center; gap: 10px; z-index: 99;
-    .number{width: 50px; text-align: center; font-family: var(--font-bethany); color: #747372; }
-    .arrow{cursor: pointer; &.prev{opacity: 0.4;}}
-  }
-}
-.button-dots{
-  width: 11px; height: 17px; position: relative; display: flex;
-  svg{
-    width: 100%; height: 100%; transform-origin: center center;
-    &.bottom{transform: rotate(90deg);}
-    &.top{transform: rotate(-90deg);}
-    &.left{transform: rotate(180deg);}
-  }
-}
+
+
 .customButton{
   background-color: var(--main-color); color: #fff; border-radius: 50px; padding: 12px 29px; display: flex; cursor: pointer; align-items: center; padding-right: 20px; gap: 20px; position: relative;
   &::before{content: ''; background: radial-gradient(#59ABCA, #023B7C); display: block; width: 40px; height: 40px; position: absolute; right: 5px; top: 50%; border-radius: 50%; filter: blur(4px); transform: translateY(-50%);}
