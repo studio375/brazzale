@@ -13,6 +13,7 @@
         }
     }
     .logo{
+        transform: translateX(-50%) !important; left: 50% !important;
         .logoWrapper{
             svg{
                 position: relative;
